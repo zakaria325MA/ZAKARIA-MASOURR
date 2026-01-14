@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natija: <%= course.title %> | Antigravity Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark text-white">
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+        <div class="glass-panel p-5 text-center animate-fade-in" style="max-width: 600px;">
+            <% if (passed) { %>
+                <div class="mb-4">
+                    <i class="fas fa-award fa-5x text-wa3r mb-3"></i>
+                    <h2 class="fw-bold">Mabrouk 3lik! 🎉</h2>
+                    <p class="fs-4">Nej7ti f'<%= course.title %> b'score dial:</p>
+                    <div class="display-3 fw-bold text-wa3r mb-3"><%= score %>/20</div>
+                </div>
+                
+                <div class="alert alert-success bg-success bg-opacity-10 border-success border-opacity-20 text-success mb-4 text-start">
+                    <i class="fas fa-check-circle me-2"></i> <strong>Certificat:</strong> Rak sta7qitiha. Smiya dialha: <br>
+                    <code class="text-white"><%= certificateId %></code>
+                </div>
+
+                <% if (score >= 10) { %>
+                    <div class="certificate-unlock mt-4 p-4 rounded-4 text-center" style="background: rgba(255, 215, 0, 0.1); border: 2px dashed #ffd700;">
+                        <i class="fas fa-certificate fa-3x text-warning mb-3"></i>
+                        <h3 class="fw-bold">Mabrouk! Diplom dyalk wajd</h3>
+                        <p class="text-muted">Tqder t-telechargih daba o t-printih b l'haute qualité.</p>
+                        <a href="/certificate/<%= result._id %>" class="btn btn-warning btn-lg px-5 py-3 rounded-pill fw-bold shadow">
+                            <i class="fas fa-download me-2"></i> TÉLÉCHARGER DIPLOM
+                        </a>
+                    </div>
+                <% } %>
+
+                <div class="mt-4 d-flex justify-content-center gap-3">
+                    <a href="/dashboard" class="btn btn-primary px-4">Dashboard</a>
+                    <a href="/course" class="btn btn-outline-primary px-4">Raj3 l'Cours</a>
+                </div>
+            <% } else { %>
+                <div class="mb-4">
+                    <i class="fas fa-redo fa-5x text-danger mb-3"></i>
+                    <h2 class="fw-bold">Khassk t'zid t'khdem... 😕</h2>
+                    <p class="fs-4">Score dialk howa:</p>
+                    <div class="display-3 fw-bold text-danger mb-3"><%= score %>/20</div>
+                    <p class="text-muted">Passing score is 10/20. Rje3 raje3 l'dourous w 3awed l'exam mli t'koun waajed.</p>
+                </div>
+
+                <div class="d-grid">
+                    <a href="/course/<%= course.slug %>" class="btn btn-outline-light btn-lg rounded-pill">Rje3 l'Course</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

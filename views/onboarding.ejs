@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marhba Bik! | Antigravity Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark text-white">
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+        <div class="glass-panel p-5 text-center" style="max-width: 600px; width: 100%;">
+            <div class="mb-4">
+                <i class="fas fa-user-astronaut fa-4x text-gradient mb-3"></i>
+                <h2 class="fw-bold">Marhba bik khouya f'l'Academy! 🚀</h2>
+                <p class="text-muted">Bach n'3awnok t'te3lem, khassna n'3erfo 3lik chwiya dial l'ma3loumat.</p>
+            </div>
+
+            <form action="/auth/onboarding" method="POST">
+                <div class="mb-5 text-start">
+                    <label class="form-label fw-bold mb-3"><i class="fas fa-graduation-cap me-2 text-wa3r"></i> 1. Ach howa l'niveau dialk f coding?</label>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <input type="radio" class="btn-check" name="level" id="lvl-beg" value="Beginner" required>
+                            <label class="btn btn-outline-light w-100 py-3" for="lvl-beg">
+                                <i class="fas fa-baby d-block mb-2"></i> Moubtadi2
+                            </label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="radio" class="btn-check" name="level" id="lvl-mid" value="Intermediate">
+                            <label class="btn btn-outline-light w-100 py-3" for="lvl-mid">
+                                <i class="fas fa-keyboard d-block mb-2"></i> 3aref chwiya
+                            </label>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="radio" class="btn-check" name="level" id="lvl-adv" value="Advanced">
+                            <label class="btn btn-outline-light w-100 py-3" for="lvl-adv">
+                                <i class="fas fa-code d-block mb-2"></i> Qari mn qbel
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-5 text-start">
+                    <label class="form-label fw-bold mb-3"><i class="fas fa-calendar-alt me-2 text-wa3r"></i> 2. Imta bghiti t'qra?</label>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="radio" class="btn-check" name="frequency" id="freq-daily" value="Daily" required>
+                            <label class="btn btn-outline-light w-100 py-3" for="freq-daily">
+                                <i class="fas fa-clock d-block mb-2"></i> Koll nhar
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="radio" class="btn-check" name="frequency" id="freq-week" value="Weekend">
+                            <label class="btn btn-outline-light w-100 py-3" for="freq-week">
+                                <i class="fas fa-coffee d-block mb-2"></i> Ghir f'weekend
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-wa3r btn-lg w-100 rounded-pill shadow-lg">
+                    Illa l'amam! <i class="fas fa-rocket ms-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

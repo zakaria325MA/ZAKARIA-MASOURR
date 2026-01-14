@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Antigravity Academy</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- CodeMirror -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+</head>
+<body class="<%= course.slug.includes('html') ? 'theme-html' : course.slug.includes('css') ? 'theme-css' : course.slug.includes('bootstrap') ? 'theme-bootstrap' : '' %>">
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="text-gradient"><i class="fas fa-rocket me-2"></i>Antigravity</span> Academy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">Courses</a></li>
+                    <% if (locals.user) { %>
+                        <li class="nav-item ms-lg-3">
+                            <a href="/dashboard" class="btn btn-sm btn-outline-light rounded-pill px-4">Dashboard</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a href="/auth/logout" class="nav-link text-danger"><i class="fas fa-sign-out-alt"></i></a>
+                        </li>
+                    <% } else { %>
+                        <li class="nav-item ms-lg-3">
+                            <a href="/auth/login" class="btn btn-sm btn-outline-light rounded-pill px-4 me-2">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/auth/register" class="btn btn-sm btn-wa3r rounded-pill px-4">Start learning</a>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div style="margin-top: 80px;">
+
+<div class="d-flex" style="height: calc(100vh - 80px); overflow: hidden;">
+    
+    <!-- Sidebar (Modules) -->
+    <div class="glass-panel text-white border-end border-white border-opacity-10" style="width: 300px; overflow-y: auto; border-radius: 0;">
+        <div class="p-3 border-bottom border-white border-opacity-10">
+            <h5 class="m-0 text-gradient"><%= course.title %></h5>
+            <small class="text-muted"><%= course.level %></small>
+        </div>
+        
+        <div class="accordion accordion-flush" id="accordionModules">
+            <% course.modules.forEach((module, mIndex) => { %>
+                <div class="accordion-item bg-transparent">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-transparent text-white shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#module<%= mIndex %>">
+                            Module <%= mIndex + 1 %>: <%= module.title %>
+                        </button>
+                    </h2>
+                    <div id="module<%= mIndex %>" class="accordion-collapse collapse" data-bs-parent="#accordionModules">
+                        <div class="accordion-body p-0">
+                            <div class="list-group list-group-flush">
+                                <% module.lessons.forEach((lesson, lIndex) => { 
+                                    const isCompleted = user.completedLessons.includes(lesson._id);
+                                %>
+                                    <a href="#" class="list-group-item list-group-item-action bg-transparent ps-4 border-0 py-2 lesson-link d-flex justify-content-between align-items-center" 
+                                       data-id="<%= lesson._id %>"
+                                       data-content="<%= lesson.content %>" 
+                                       data-html="<%= lesson.practiceConfig.starterCode.html %>"
+                                       data-css="<%= lesson.practiceConfig.starterCode.css %>"
+                                       data-quiz='<%- JSON.stringify(lesson.quiz) %>'>
+                                        <span>
+                                            <i class="fas <%= isCompleted ? 'fa-check-circle text-success' : 'fa-play-circle' %> me-2"></i> 
+                                            <%= lesson.title %>
+                                        </span>
+                                        <small class="text-muted opacity-50" style="font-size: 0.7rem;"><%= lesson.estimatedTime %></small>
+                                    </a>
+                                <% }); %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+
+            <!-- Final Exam -->
+            <div class="accordion-item bg-transparent">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed bg-transparent text-wa3r shadow-none fw-bold" type="button" onclick="window.location.href='/course/<%= course.slug %>/exam'">
+                        <i class="fas fa-graduation-cap me-2"></i> Imti7an Final (40 Pts)
+                    </button>
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow-1 d-flex flex-column" style="overflow: hidden;">
+        
+        <!-- Toolbar -->
+        <div class="p-3 bg-dark border-bottom border-white border-opacity-10 d-flex justify-content-between align-items-center">
+            <h4 id="lessonTitle" class="m-0">Select a Lesson</h4>
+            <div>
+                <button id="runBtn" class="btn btn-sm btn-success"><i class="fas fa-play me-1"></i> Run Code</button>
+                <button id="markCompleteBtn" class="btn btn-sm btn-outline-light ms-2">Mark Complete</button>
+            </div>
+        </div>
+
+        <div class="d-flex flex-grow-1" style="overflow: hidden;">
+            <!-- Lesson Text (Left) -->
+            <div class="w-50 p-4" style="overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.1);">
+                <div id="lessonContent">
+                    <div class="text-center text-muted mt-5">
+                        <i class="fas fa-book-open fa-3x mb-3"></i>
+                        <p>Khtar chi dars mn lissar bach tbda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Editor & Preview (Right) -->
+            <div class="w-50 d-flex flex-column bg-dark">
+                <!-- Editors -->
+                <div class="h-50 d-flex">
+                    <div class="w-50 border-end border-secondary">
+                        <div class="editor-label px-2 py-1">HTML</div>
+                        <textarea id="htmlEditor"></textarea>
+                    </div>
+                    <div class="w-50">
+                        <div class="editor-label px-2 py-1">CSS</div>
+                        <textarea id="cssEditor"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Preview Browser-like Container -->
+                <div class="h-50 bg-dark p-2">
+                    <div class="preview-container">
+                        <div class="preview-header">
+                            <div class="preview-dot" style="background: #ff5f56;"></div>
+                            <div class="preview-dot" style="background: #ffbd2e;"></div>
+                            <div class="preview-dot" style="background: #27c93f;"></div>
+                            <div class="preview-label">Live Result</div>
+                        </div>
+                        <iframe id="preview"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <!-- Quiz Modal -->
+            <div class="modal fade" id="quizModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content glass-panel border-white border-opacity-10 text-white">
+                        <div class="modal-header border-bottom border-white border-opacity-10">
+                            <h5 class="modal-title" id="quizTitle">Quiz Time! 🧠</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" id="quizBody">
+                            <!-- Questions will be injected here -->
+                        </div>
+                        <div class="modal-footer border-top border-white border-opacity-10">
+                            <button type="button" class="btn btn-wa3r w-100 rounded-pill" id="submitQuizBtn">Check Answers</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                let currentLessonId = null;
+                let currentQuizData = [];
+
+                // Update the lesson click listener to store data
+                document.querySelectorAll('.lesson-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        const target = e.currentTarget;
+                        const lessonData = JSON.parse(target.getAttribute('data-quiz') || '[]');
+                        currentLessonId = target.getAttribute('data-id');
+                        currentQuizData = lessonData;
+                        
+                        // Clear active state and set new one
+                        document.querySelectorAll('.lesson-link').forEach(l => l.classList.remove('active'));
+                        target.classList.add('active');
+                    });
+                });
+
+                document.getElementById('markCompleteBtn')?.addEventListener('click', () => {
+                    if (!currentQuizData || currentQuizData.length === 0) {
+                        submitCompletion();
+                        return;
+                    }
+                    
+                    // Populate Modal
+                    let quizHtml = '';
+                    currentQuizData.forEach((q, i) => {
+                        quizHtml += `
+                            <div class="mb-4">
+                                <p class="fw-bold mb-2">${i+1}. ${q.question}</p>
+                                ${q.options.map((opt, optIdx) => `
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="q${i}" id="q${i}o${optIdx}" value="${optIdx}">
+                                        <label class="form-check-label" for="q${i}o${optIdx}">${opt}</label>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    });
+                    document.getElementById('quizBody').innerHTML = quizHtml;
+                    new bootstrap.Modal(document.getElementById('quizModal')).show();
+                });
+
+                document.getElementById('submitQuizBtn').addEventListener('click', async () => {
+                    let allCorrect = true;
+                    currentQuizData.forEach((q, i) => {
+                        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                        if (!selected || parseInt(selected.value) !== q.correctAnswer) {
+                            allCorrect = false;
+                        }
+                    });
+
+                    if (allCorrect) {
+                        alert('Tabarkellah 3lik! Kolchi s7i7! ✅');
+                        await submitCompletion();
+                        location.reload();
+                    } else {
+                        alert('Ba9i chi akhta2 khouya. ❌ Chouf mzyan w 3awed.');
+                    }
+                });
+
+                async function submitCompletion() {
+                    if (!currentLessonId) return;
+                    await fetch(`/course/<%= course._id %>/lesson/${currentLessonId}/complete`, {
+                        method: 'POST'
+                    });
+                }
+            </script>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script src="/js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diplôme Officiel - OFPPT Haute Fidélité</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+        body {
+            background: #d1d1d1;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Noto Serif', serif;
+        }
+
+        .diploma-paper {
+            width: 1122px;
+            height: 794px;
+            background: white;
+            padding: 12px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,0.4);
+        }
+
+        .outer-border {
+            height: 100%;
+            border: 3px double #b8860b;
+            padding: 3px;
+            position: relative;
+        }
+
+        .inner-border {
+            height: 100%;
+            border: 1px solid #b8860b;
+            padding: 30px 45px;
+            position: relative;
+            background-image: url("https://www.transparenttextures.com/patterns/paper.png");
+        }
+
+        /* Watermark */
+        .inner-border::before {
+            content: 'OFPPT';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 180px;
+            color: rgba(0,0,0,0.02);
+            font-weight: 800;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Gold Hologram */
+        .hologram-gold {
+            position: absolute;
+            top: 20px; 
+            left: 20px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffd700 0%, #daa520 50%, #ffd700 100%);
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.9;
+            z-index: 10;
+        }
+        .hologram-inner {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: rgba(0,0,0,0.4);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Header Emblems */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0px;
+            margin-top: 80px; /* Fine-tuned for 1:1 match after hologram */
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-col { width: 35%; line-height: 1.1; }
+        .text-fr { font-size: 11px; font-weight: 700; color: #111; }
+        .text-ar { font-size: 13.5px; font-weight: 700; text-align: right; font-family: 'Amiri', serif; direction: rtl; color: #111; }
+
+        .header-center {
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -15px;
+        }
+
+        /* Moroccan Coat of Arms Representation */
+        .moroccan-emblem {
+            width: 75px;
+            height: 75px;
+            margin-bottom: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .emblem-crown { font-size: 28px; color: #b8860b; margin-bottom: -5px; }
+        .emblem-shield {
+            width: 35px;
+            height: 40px;
+            border: 2px solid #b8860b;
+            background: #eee;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b8860b;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .emblem-lions {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            color: #b8860b;
+            top: 10px;
+        }
+
+        .ofppt-diamonds {
+            display: flex;
+            gap: 2px;
+            margin-top: 2px;
+        }
+        .dim { width: 15px; height: 15px; transform: rotate(45deg); }
+        .dim.green { background: #2e7d32; }
+        .dim.blue { background: #1565c0; }
+        .dim.gray { background: #555; }
+        .ofppt-text { font-weight: 900; font-size: 16px; margin-top: 5px; letter-spacing: 1px; color: #333; }
+
+        /* Titles */
+        .titles { text-align: center; margin: 5px 0 15px 0; }
+        .t-ar { font-family: 'Amiri', serif; font-size: 42px; font-weight: 700; margin: 0; color: #222; }
+        .t-fr { font-size: 26px; font-weight: 700; margin: -10px 0 0 0; color: #222; }
+
+        .dg-line {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 12.5px;
+            margin-bottom: 5px;
+            color: #111;
+        }
+
+        /* Legal */
+        .legal { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .l-fr { font-size: 9px; width: 48%; line-height: 1.1; color: #333; }
+        .l-ar { font-size: 10.5px; width: 48%; line-height: 1.1; text-align: right; font-family: 'Amiri', serif; direction: rtl; color: #333; }
+
+        /* Fields */
+        .fields-container { margin-top: 5px; position: relative; z-index: 1; }
+        .f-row { display: flex; align-items: baseline; margin-bottom: 14px; position: relative; }
+        .f-label-fr { font-size: 13px; width: 125px; color: #111; }
+        .f-label-ar { font-size: 15px; width: 140px; text-align: right; font-family: 'Amiri', serif; color: #111; }
+        .f-dots { flex-grow: 1; border-bottom: 1px dotted #888; margin: 0 10px; height: 16px; }
+        .f-value {
+            position: absolute;
+            left: 135px;
+            font-weight: 700;
+            font-size: 18px;
+            bottom: 3px;
+            color: #000;
+        }
+        .f-value-ar {
+            position: absolute;
+            right: 155px;
+            font-weight: 700;
+            font-size: 20px;
+            bottom: 0px;
+            font-family: 'Amiri', serif;
+            color: #000;
+        }
+
+        .center-diploma-title {
+            text-align: center;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+        .cdt-ar { font-family: 'Amiri', serif; font-size: 28px; color: #222; }
+        .cdt-fr { font-size: 20px; margin-top: -8px; color: #222; }
+
+        /* Footer */
+        .signatures {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+        .sig-box { width: 33%; text-align: center; font-size: 11.5px; font-weight: 500; }
+        .sig-box-ar { text-align: right; font-family: 'Amiri', serif; font-size: 13px; }
+
+        .seal-official {
+            position: absolute;
+            bottom: 60px;
+            left: 42%;
+            width: 150px;
+            height: 150px;
+            border: 2px solid rgba(220, 0, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-12deg);
+            z-index: 2;
+        }
+        .seal-inner {
+            width: 130px;
+            height: 130px;
+            border: 1px dashed rgba(220, 0, 0, 0.3);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(220, 0, 0, 0.4);
+            font-weight: 700;
+            font-size: 9.5px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .seal-star { font-size: 30px; margin: 3px 0; color: rgba(220, 0, 0, 0.4); }
+
+        .v-barcode {
+            position: absolute;
+            right: 15px;
+            top: 220px;
+            height: 380px;
+            width: 20px;
+            background: repeating-linear-gradient(to bottom, #111 0, #111 1.5px, transparent 1.5px, transparent 3px);
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .serial {
+            position: absolute;
+            bottom: 12px;
+            left: 45px;
+            font-size: 9px;
+            color: #555;
+            font-family: monospace;
+            z-index: 1;
+        }
+
+        .no-print {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .diploma-paper { box-shadow: none; border: none; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <button onclick="window.print()" class="btn btn-dark btn-sm shadow-sm">IMPRIMER PDF</button>
+        <a href="/dashboard" class="btn btn-outline-dark btn-sm ms-2">RETOUR</a>
+    </div>
+
+    <div class="diploma-paper">
+        <div class="outer-border">
+            <div class="inner-border">
+                
+                <div class="hologram-gold">
+                    <div class="hologram-inner">
+                        OFPPT<br>CERTIFIED<br>OFFICIAL
+                    </div>
+                </div>
+
+                <!-- Header -->
+                <div class="header">
+                    <div class="header-col">
+                        <div class="text-fr">
+                            ROYAUME DU MAROC<br>
+                            OFFICE DE LA FORMATION PROFESSIONNELLE<br>
+                            ET DE LA PROMOTION DU TRAVAIL
+                        </div>
+                    </div>
+                    <div class="header-center">
+                        <div class="moroccan-emblem">
+                            <span class="emblem-crown">👑</span>
+                            <div class="emblem-shield">★</div>
+                            <div class="emblem-lions">🦁 🦁</div>
+                        </div>
+                        <div class="ofppt-diamonds">
+                            <div class="dim green"></div>
+                            <div class="dim blue"></div>
+                            <div class="dim gray"></div>
+                        </div>
+                        <div class="ofppt-text">OFPPT</div>
+                    </div>
+                    <div class="header-col">
+                        <div class="text-ar">
+                            المملكــة المغربيــة<br>
+                            مكتـب التكويـن المهنـي<br>
+                            وإنعـاش الشغـل
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Titles -->
+                <div class="titles">
+                    <h1 class="t-ar">دبلوم التقني المتخصص</h1>
+                    <h2 class="t-fr">Diplôme de Technicien Spécialisé</h2>
+                </div>
+
+                <!-- DG Line -->
+                <div class="dg-line">
+                    <span>Le Directeur Général de l'Office de la Formation Professionnelle et de la Promotion du Travail :</span>
+                    <span style="font-family: 'Amiri', serif;">إن المدير العام لمكتب التكوين المهني وإنعاش الشغل :</span>
+                </div>
+
+                <!-- Legal -->
+                <div class="legal">
+                    <div class="l-fr">
+                        - Vu le Dahir portant Loi n° 1-72-183 du 21 Mai 1974 (28 Rabia II 1394) instituant l'Office ;<br>
+                        - Vu le décret n° 2.86.325 du 8 Joumada I (9 janvier 1987) portant statut général des Etablissements de Formation Professionnelle ;<br>
+                        - Vu l'arrêté N° 754.97 du 12 Rabia II 1418 (12 Septembre 1997) portant création et organisation de l'Institut ;<br>
+                        - Vu le procès-verbal des Examens de Fin de Formation.
+                    </div>
+                    <div class="l-ar">
+                        - بمقتضى الظهير الشريف بمثابة قانون رقم 1-72-183 بتاريخ 21 مايو 1974 بسن نظام عام بالمؤسسات ؛<br>
+                        - بناء على المرسوم رقم 2.86.325 بتاريخ 8 جمادى الأولى 1407 بسن نظام عام لمؤسسات التكوين المهني ؛<br>
+                        - وبناء على محضر امتحانات نهاية التكوين.
+                    </div>
+                </div>
+
+                <!-- Fields -->
+                <div class="fields-container">
+                    <div class="f-row">
+                        <span class="f-label-fr">atteste que :</span>
+                        <div class="f-dots"></div>
+                        <span class="f-value"><%= user.name %></span>
+                        <span class="f-label-ar">يشهد أن السيد(ة) :</span>
+                    </div>
+                    <div class="f-row">
+                        <span class="f-label-fr">Né(e) le :</span>
+                        <div class="f-dots"></div>
+                        <span class="f-value"><%= user.birthDate || '15/06/1998' %></span> 
+                        <span class="f-label-ar">المزداد في :</span>
+                    </div>
+                    <div class="f-row">
+                        <span class="f-label-fr">N° CNI :</span>
+                        <div class="f-dots"></div>
+                        <span class="f-value"><%= user.cni || 'BK705291' %></span>
+                        <span class="f-label-ar">البطاقة الوطنية للتعريف رقم :</span>
+                    </div>
+                    <div class="f-row">
+                        <span class="f-label-fr">Matricule :</span>
+                        <div class="f-dots"></div>
+                        <span class="f-value"><%= user.matricule || '2026 / AZ-472' %></span>
+                        <span class="f-label-ar">رقم التسجيل :</span>
+                    </div>
+
+                    <div class="center-diploma-title">
+                        <div class="cdt-ar">دبلوم التقني المتخصص</div>
+                        <div class="cdt-fr">Diplôme de Technicien Spécialisé</div>
+                    </div>
+
+                    <div class="f-row" style="margin-bottom: 8px;">
+                        <span class="f-label-fr">en la Filière :</span>
+                        <div class="f-dots"></div>
+                        <span class="f-value" style="font-size: 15px;">Antigravity (HTML, CSS, BOOTSTRAP)</span>
+                        <span class="f-label-ar">في شعبة :</span>
+                    </div>
+                    <div class="f-row" style="margin-bottom: 8px;">
+                        <span class="f-label-fr">Promotion :</span>
+                        <div class="f-dots"></div>
+                        <span class="f-value">Janvier 2026</span>
+                        <span class="f-label-ar">دورة :</span>
+                    </div>
+                    <div class="f-row" style="margin-bottom: 8px;">
+                        <span class="f-label-fr">Etablissement :</span>
+                        <div class="f-dots"></div>
+                        <span class="f-value" style="font-size: 13.5px;">ISTA AZILAL - ACADEME ZAKARIA</span>
+                        <span class="f-label-ar">مؤسسة :</span>
+                    </div>
+                </div>
+
+                <!-- Signatures -->
+                <div class="signatures">
+                    <div class="sig-box">
+                        Fait à Azilal, le 14/01/2026<br>
+                        <strong>Le Directeur Général</strong><br>
+                        <div style="margin-top: 15px; font-family: cursive; font-size: 14px; opacity: 0.7;">Larbi BencheiKH</div>
+                    </div>
+                    <div class="sig-box">
+                    </div>
+                    <div class="sig-box sig-box-ar">
+                        أزيلال، في 14/01/2026<br>
+                        <strong>رئيس اللجنة</strong><br>
+                        <div style="margin-top: 15px; opacity: 0.6;">(توقيع)</div>
+                    </div>
+                </div>
+
+                <!-- Official Seal -->
+                <div class="seal-official">
+                    <div class="seal-inner">
+                        ROYAUME DU MAROC<br>
+                        <div class="seal-star">★</div>
+                        OFFICE DE LA FORMATION<br>PROFESSIONNELLE<br>SERVICE DIPLOMES
+                    </div>
+                </div>
+
+                <div class="v-barcode"></div>
+                
+                <div class="serial">
+                    N° de Série : AZL-2026-004727.31.338
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

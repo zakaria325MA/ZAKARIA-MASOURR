@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Final: <%= course.title %> | Antigravity Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/dracula.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark text-white">
+    <nav class="navbar navbar-dark bg-transparent border-bottom border-white border-opacity-10 py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/dashboard"><i class="fas fa-chevron-left me-2"></i> rje3 l'dashboard</a>
+            <span class="navbar-text">Exam Final: <strong><%= course.title %></strong></span>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <form id="examForm" action="/course/<%= course.slug %>/exam/submit" method="POST">
+            <!-- Part 1: Theory -->
+            <div class="glass-panel p-4 mb-4">
+                <h3 class="mb-4 text-gradient"><i class="fas fa-brain me-2"></i> Part 1: Questions Théoriques</h3>
+                <% course.examConfig.theoryQuestions.forEach((q, i) => { %>
+                    <div class="mb-5">
+                        <p class="fw-bold mb-3"><%= i+1 %>. <%= q.question %></p>
+                        <% q.options.forEach((opt, optIdx) => { %>
+                            <div class="form-check custom-radio mb-2">
+                                <input class="form-check-input" type="radio" name="theory_<%= i %>" id="q<%= i %>o<%= optIdx %>" value="<%= optIdx %>" required>
+                                <label class="form-check-label" for="q<%= i %>o<%= optIdx %>">
+                                    <%= opt %>
+                                </label>
+                            </div>
+                        <% }); %>
+                    </div>
+                <% }); %>
+            </div>
+
+            <!-- Part 2: Practical -->
+            <div class="glass-panel p-4 mb-4">
+                <h3 class="mb-4 text-gradient"><i class="fas fa-code me-2"></i> Part 2: Projet Pratique</h3>
+                <div class="mb-4">
+                    <h5><%= course.examConfig.practicalProject.title %></h5>
+                    <p class="text-muted"><%= course.examConfig.practicalProject.description %></p>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="editor-label px-2 py-1">HTML</div>
+                        <textarea id="htmlExamEditor"><%= course.examConfig.practicalProject.starterCode.html %></textarea>
+                        <input type="hidden" name="practical_html" id="practical_html">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="editor-label px-2 py-1">CSS</div>
+                        <textarea id="cssExamEditor"><%= course.examConfig.practicalProject.starterCode.css %></textarea>
+                        <input type="hidden" name="practical_css" id="practical_css">
+                    </div>
+                </div>
+                <!-- Warning for user -->
+                <div class="alert alert-info mt-4 bg-info bg-opacity-10 text-info border-info border-opacity-20">
+                    <i class="fas fa-info-circle me-2"></i> Mat-ensach t'dir "Submit" mli t'sali l'code dialk.
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-wa3r btn-lg w-100 rounded-pill shadow-lg py-3">
+                Sift l'Exam <i class="fas fa-paper-plane ms-2"></i>
+            </button>
+        </form>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script>
+        const htmlEditor = CodeMirror.fromTextArea(document.getElementById('htmlExamEditor'), {
+            mode: 'xml',
+            theme: 'dracula',
+            lineNumbers: true
+        });
+        const cssEditor = CodeMirror.fromTextArea(document.getElementById('cssExamEditor'), {
+            mode: 'css',
+            theme: 'dracula',
+            lineNumbers: true
+        });
+
+        document.getElementById('examForm').addEventListener('submit', (e) => {
+            document.getElementById('practical_html').value = htmlEditor.getValue();
+            document.getElementById('practical_css').value = cssEditor.getValue();
+        });
+    </script>
+</body>
+</html>

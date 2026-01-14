@@ -1,0 +1,256 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --primary: #6366f1; /* Indigo */
+    --secondary: #ec4899; /* Pink */
+    --accent: #22d3ee; /* Cyan */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --glass: rgba(30, 41, 59, 0.7);
+    --border: rgba(255, 255, 255, 0.1);
+    
+    /* Course Themes */
+    --html-color: #f06529;
+    --css-color: #2965f1;
+    --bs-color: #7952b3;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.text-gradient {
+    color: var(--primary); /* Fallback */
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Theme Classes */
+.theme-html .text-gradient { background: linear-gradient(135deg, var(--html-color), #ff9a7b); -webkit-background-clip: text; -webkit-fill-color: transparent; background-clip: text; }
+.theme-css .text-gradient { background: linear-gradient(135deg, var(--css-color), #5dade2); -webkit-background-clip: text; -webkit-fill-color: transparent; background-clip: text; }
+.theme-bootstrap .text-gradient { background: linear-gradient(135deg, var(--bs-color), #a291fb); -webkit-background-clip: text; -webkit-fill-color: transparent; background-clip: text; }
+
+.theme-html .btn-wa3r { background: linear-gradient(90deg, var(--html-color), #ff9a7b); }
+.theme-css .btn-wa3r { background: linear-gradient(90deg, var(--css-color), #5dade2); }
+.theme-bootstrap .btn-wa3r { background: linear-gradient(90deg, var(--bs-color), #a291fb); }
+
+.theme-html .icon-box { background: rgba(240, 101, 41, 0.1); color: var(--html-color); }
+.theme-css .icon-box { background: rgba(41, 101, 241, 0.1); color: var(--css-color); }
+.theme-bootstrap .icon-box { background: rgba(121, 82, 179, 0.1); color: var(--bs-color); }
+
+/* Buttons */
+.btn-wa3r {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border: none;
+    color: white;
+    padding: 12px 32px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-wa3r:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1030;
+    position: fixed;
+    width: 100%;
+    top: 0;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+/* Cards */
+.course-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    height: 100%;
+    overflow: hidden;
+    color: var(--text-main); /* Inherit text color */
+}
+
+a.course-card {
+    cursor: pointer;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+}
+
+/* Editor Section */
+.editor-container {
+    height: 80vh;
+    border-radius: 16px; 
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.CodeMirror {
+    height: 100% !important;
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+}
+
+iframe#preview {
+    background: white;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Form Styling */
+.form-label {
+    color: #f8fafc !important;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* Sidebar Lesson Links */
+.lesson-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.lesson-link:hover, .lesson-link.active {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    padding-left: 2rem !important;
+}
+
+.lesson-link i {
+    color: var(--primary);
+    opacity: 1;
+}
+
+/* Preview Area Polish */
+.preview-container {
+    background: #ffffff;
+    border-radius: 12px;
+    margin: 10px;
+    height: calc(100% - 20px) !important;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.preview-header {
+    background: #f1f5f9;
+    padding: 8px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.preview-label {
+    margin-left: auto;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+iframe#preview {
+    background: white;
+    width: 100%;
+    height: calc(100% - 35px);
+    border: none;
+}
+
+.form-control {
+    background-color: rgba(30, 41, 59, 0.5) !important;
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    color: #f8fafc !important;
+    padding: 12px 16px;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    background-color: rgba(30, 41, 59, 0.7) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+    color: #f8fafc !important;
+}
+
+.form-control::placeholder {
+    color: rgba(148, 163, 184, 0.5);
+}
+
+.input-group-text {
+    background-color: rgba(30, 41, 59, 0.5) !important;
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    color: #94a3b8 !important;
+}
+
+.input-group .form-control {
+    border-left: none !important;
+}
+
+.input-group:focus-within .input-group-text {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+}
